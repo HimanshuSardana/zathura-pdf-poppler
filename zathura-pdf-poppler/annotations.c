@@ -147,6 +147,9 @@ girara_list_t* pdf_page_annotations_get(zathura_page_t* page, void* data, zathur
       annotation->color = color_from_poppler(color);
       g_free(color);
     }
+    if (POPPLER_IS_ANNOT_MARKUP(poppler_annot)) {
+      annotation->color.alpha = poppler_annot_markup_get_opacity(POPPLER_ANNOT_MARKUP(poppler_annot));
+    }
     annotation->contents = poppler_annot_get_contents(poppler_annot);
     if (POPPLER_IS_ANNOT_MARKUP(poppler_annot)) {
       annotation->author = poppler_annot_markup_get_label(POPPLER_ANNOT_MARKUP(poppler_annot));
@@ -224,6 +227,11 @@ zathura_error_t pdf_page_annotation_add(zathura_page_t* page, void* data, zathur
 
   PopplerColor color = color_to_poppler(annotation->color);
   poppler_annot_set_color(poppler_annot, &color);
+  if (POPPLER_IS_ANNOT_MARKUP(poppler_annot)) {
+    /* the color has no alpha channel in the PDF; opacity lives in /CA and is
+     * what poppler uses when it builds the highlight appearance stream */
+    poppler_annot_markup_set_opacity(POPPLER_ANNOT_MARKUP(poppler_annot), CLAMP(annotation->color.alpha, 0.0, 1.0));
+  }
   if (annotation->contents != NULL) {
     poppler_annot_set_contents(poppler_annot, annotation->contents);
   }
