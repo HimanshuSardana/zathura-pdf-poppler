@@ -204,4 +204,57 @@ zathura_error_t pdf_page_get_label(zathura_page_t* page, void* data, char** labe
  */
 girara_list_t* pdf_page_get_signatures(zathura_page_t* page, void* data, zathura_error_t* error);
 
+/**
+ * Get the annotations on a page
+ *
+ * @param page Page
+ * @param poppler_page The poppler page
+ * @param error Set to an error value if an error occurred
+ * @return List of zathura_annotation_t
+ */
+girara_list_t* pdf_page_annotations_get(zathura_page_t* page, void* poppler_page, zathura_error_t* error);
+
+/**
+ * Add an annotation to a page
+ *
+ * @param page Page
+ * @param poppler_page The poppler page
+ * @param annotation The annotation
+ * @return ZATHURA_ERROR_OK when no error occurred
+ */
+zathura_error_t pdf_page_annotation_add(zathura_page_t* page, void* poppler_page,
+                                        zathura_annotation_t* annotation);
+
+/**
+ * Replace the text of an annotation
+ *
+ * @param page Page
+ * @param poppler_page The poppler page
+ * @param annotation The annotation
+ * @param contents The new text
+ * @return ZATHURA_ERROR_OK when no error occurred
+ */
+zathura_error_t pdf_page_annotation_set_contents(zathura_page_t* page, void* poppler_page,
+                                                 zathura_annotation_t* annotation, const char* contents);
+
+/**
+ * Remove an annotation from a page
+ *
+ * @param page Page
+ * @param poppler_page The poppler page
+ * @param annotation The annotation
+ * @return ZATHURA_ERROR_OK when no error occurred
+ */
+zathura_error_t pdf_page_annotation_remove(zathura_page_t* page, void* poppler_page,
+                                           zathura_annotation_t* annotation);
+
+/**
+ * Release the plugin-private handle of an annotation
+ *
+ * @param page Page
+ * @param poppler_page The poppler page
+ * @param annotation The annotation
+ */
+void pdf_page_annotation_free(zathura_page_t* page, void* poppler_page, zathura_annotation_t* annotation);
+
 #endif // PDF_H

@@ -43,6 +43,7 @@ flags = [
 flags = cc.get_supported_arguments(flags)
 
 sources = files(
+  'zathura-pdf-poppler/annotations.c',
   'zathura-pdf-poppler/attachments.c',
   'zathura-pdf-poppler/document.c',
   'zathura-pdf-poppler/image.c',
